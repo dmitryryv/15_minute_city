@@ -1,0 +1,21 @@
+# Core geospatial libraries
+geopandas>=0.14.0       # GeoDataFrames — spatial data as tables with geometry
+osmnx>=1.9.0            # Download and analyze street networks and POIs from OSM
+shapely>=2.0.0          # Geometric operations: buffers, intersections, unions
+pyproj>=3.6.0           # Coordinate Reference System (CRS) transformations
+fiona>=1.9.0            # Read/write geospatial file formats (.gpkg, .shp, etc.)
+
+# Data handling
+pandas>=2.0.0
+numpy>=1.25.0
+
+# Config parsing
+pyyaml>=6.0             # Read YAML config files
+
+# Visualization
+matplotlib>=3.7.0
+contextily>=1.4.0       # Add background map tiles to matplotlib plots
+
+# Optional: Jupyter notebooks for exploration
+# jupyter>=1.0.0
+# ipykernel>=6.25.0

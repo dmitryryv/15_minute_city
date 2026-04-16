@@ -1,0 +1,47 @@
+# Warsaw city configuration
+
+city:
+  name: Warsaw
+  country: Poland
+
+  # OpenStreetMap relation ID for Warsaw's administrative boundary.
+  # You can verify this at: https://www.openstreetmap.org/relation/336075
+  osm_relation_id: 336075
+
+  # Coordinate Reference Systems (CRS)
+  #
+  # crs_projected: EPSG:2180 is the Polish national coordinate system (PUWG 1992).
+  #   - Coordinates are in METERS
+  #   - Specifically designed for Poland — minimal distortion across the country
+  #   - Use this for: distance calculations, buffers, area measurements
+  #
+  # crs_geographic: EPSG:4326 is WGS84 — the GPS / web mapping standard.
+  #   - Coordinates are in DEGREES (latitude, longitude)
+  #   - Use this for: storing data, sharing, web display
+  crs_projected: "EPSG:2180"
+  crs_geographic: "EPSG:4326"
+
+  # Bounding box for rough pre-filtering (optional, reduces download size)
+  # These are approximate — the actual boundary polygon is more precise.
+  bbox:
+    min_lat: 51.97
+    max_lat: 52.37
+    min_lon: 20.85
+    max_lon: 21.27
+
+analysis:
+  # Average walking speed in km/h
+  # 4.5 km/h is a commonly used value for urban pedestrians
+  walking_speed_kmh: 4.5
+
+  # Walking time threshold in minutes
+  max_walk_minutes: 15
+
+  # Approximate straight-line radius for a 15-minute walk (in meters)
+  # Formula: walking_speed_kmh * max_walk_minutes / 60 * 1000
+  # = 4.5 * 15 / 60 * 1000 = 1125 meters
+  #
+  # This is used for simple buffer analysis (a circle on the map).
+  # Network-based isochrones (following actual roads) give more realistic results
+  # but are slower to compute. Start with this, then upgrade to isochrones later.
+  straight_line_buffer_m: 1125

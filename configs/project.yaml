@@ -1,0 +1,29 @@
+# Global project settings
+# These apply across all cities and pipeline steps.
+
+project:
+  name: "15-minute-city"
+  description: "Analyze accessibility within 15 minutes walking distance"
+  version: "0.1.0"
+
+# Data storage paths (relative to project root)
+paths:
+  data_raw: "data/raw"
+  data_interim: "data/interim"
+  data_processed: "data/processed"
+  outputs_maps: "outputs/maps"
+  outputs_tables: "outputs/tables"
+  qgis_projects: "qgis/projects"
+  qgis_styles: "qgis/styles"
+
+# Default CRS for storing and sharing data
+# EPSG:4326 = WGS84 = standard latitude/longitude used by GPS and web maps.
+# We reproject to a local CRS (e.g. EPSG:2180 for Poland) when computing distances.
+default_crs: "EPSG:4326"
+
+# Cities included in the analysis
+# Each city must have a matching YAML file in configs/
+cities:
+  - warsaw
+  # - berlin    # future
+  # - krakow    # future

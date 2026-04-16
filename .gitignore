@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Data files
+# Raw OSM data can be large (100MB+) — don't commit to git.
+# Use a shared drive or re-download from OSM instead.
+data/raw/
+data/interim/
+data/processed/
+
+# Outputs — generated, not source
+outputs/
+
+# QGIS auto-generated lock files
+qgis/projects/*.qgz~
+*.qgd
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/settings.json
+.idea/
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/

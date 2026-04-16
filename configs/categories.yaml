@@ -1,0 +1,70 @@
+# POI category definitions
+#
+# Each category maps to one or more OpenStreetMap (OSM) tags.
+# OSM uses a key=value tagging system to describe features:
+#   amenity=pharmacy  →  a pharmacy
+#   leisure=park      →  a park
+#
+# We query OSM using these tags to download the POIs we care about.
+# Multiple tag groups per category are OR-combined (any match counts).
+#
+# OSM tag reference: https://wiki.openstreetmap.org/wiki/Map_features
+
+categories:
+
+  shops:
+    label: "Shops & Groceries"
+    osm_tags:
+      - key: shop
+        values: [supermarket, convenience, grocery]
+      - key: amenity
+        values: [marketplace]
+
+  pharmacies:
+    label: "Pharmacies"
+    osm_tags:
+      - key: amenity
+        values: [pharmacy]
+
+  parks:
+    label: "Parks & Green Spaces"
+    osm_tags:
+      - key: leisure
+        values: [park, garden, nature_reserve]
+      - key: landuse
+        values: [recreation_ground]
+
+  public_transport:
+    label: "Public Transport Stops"
+    osm_tags:
+      - key: public_transport
+        values: [stop_position, platform]
+      - key: highway
+        values: [bus_stop]
+      - key: railway
+        values: [tram_stop, subway_entrance]
+
+  clinics:
+    label: "Clinics & Healthcare"
+    osm_tags:
+      - key: amenity
+        values: [clinic, hospital, doctors, dentist]
+
+  # --- Planned for future phases ---
+  # schools:
+  #   label: "Schools"
+  #   osm_tags:
+  #     - key: amenity
+  #       values: [school]
+  #
+  # kindergartens:
+  #   label: "Kindergartens"
+  #   osm_tags:
+  #     - key: amenity
+  #       values: [kindergarten]
+  #
+  # playgrounds:
+  #   label: "Playgrounds"
+  #   osm_tags:
+  #     - key: leisure
+  #       values: [playground]
