@@ -54,17 +54,9 @@ def main():
     print(f"OSM Relation ID: {osm_relation_id}")
     print(f"Output: {output_path}")
 
-    # -------------------------
-    # 2. Download the boundary polygon
-    # -------------------------
-    # TODO: Use osmnx to fetch the boundary polygon from OpenStreetMap.
-    #
-    # Option A — by city name (simple, but may return wrong city if name is ambiguous):
-    #   gdf = ox.geocode_to_gdf("Warsaw, Poland")
-    #
-    # Option B — by OSM relation ID (more precise, recommended):
-    #   osmnx accepts a query dict with a "relation" key
-    #   gdf = ox.geocode_to_gdf({"relation": str(osm_relation_id)})
+    #   Prefix "R" tells Nominatim this is a Relation (vs "W" for Way, "N" for Node).
+    #   by_osmid=True switches from name search to direct OSM ID lookup.
+    gdf = ox.geocode_to_gdf(f"R{osm_relation_id}", by_osmid=True)
     #
     # The result is a GeoDataFrame with one or more polygon rows.
     # osmnx returns data in EPSG:4326 by default.
@@ -72,21 +64,17 @@ def main():
     # -------------------------
     # 3. Inspect the result
     # -------------------------
-    # TODO: Print some basic info to verify the download worked:
-    #   print(gdf.crs)          # Should be EPSG:4326
-    #   print(gdf.shape)        # (number of rows, number of columns)
-    #   print(gdf.geometry.area)  # Area in degrees² — not very meaningful
+    print(gdf.crs)          # Should be EPSG:4326
+    print(gdf.shape)        # (number of rows, number of columns)
+    # print(gdf.geometry.area)  # Area in degrees² — not very meaningful
     #
     # For a more meaningful area, reproject first:
-    #   from geocity.crs import ensure_projected
-    #   gdf_m = ensure_projected(gdf, city["city"]["crs_projected"])
-    #   print(f"Area: {gdf_m.geometry.area.sum() / 1e6:.1f} km²")
+    from geocity.crs import ensure_projected
+    gdf_m = ensure_projected(gdf, city["city"]["crs_projected"])
+    print(f"Area: {gdf_m.geometry.area.sum() / 1e6:.1f} km²")
 
-    # -------------------------
-    # 4. Save to GeoPackage
-    # -------------------------
-    # TODO: Save the boundary:
-    #   write_geodata(gdf, output_path, layer="boundary")
+
+    write_geodata(gdf, output_path, layer="boundary")
     #
     # After saving, open the file in QGIS to verify it looks correct.
     # Drag the .gpkg file into the QGIS Layers panel.
